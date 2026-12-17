@@ -1,0 +1,45 @@
+# HEXA Trackers
+
+Trackers for the MapleStory (GMS) HEXA Matrix, one per class. Each one follows a leveling order from the community, shows your next step with its Sol Erda and fragment cost, and adds up what you've spent.
+
+**Pick your class here: https://ficaroo.github.io/hexa-trackers/**
+
+| Class | Open it | Order it follows | Updated for |
+|---|---|---|---|
+| Hayato | [Hayato tracker](https://ficaroo.github.io/hexa-trackers/hayato/) | Luminescence's fragment-limited order for Level 4 Ring of Restraint (Aug 29, 2026), 164 steps | GMS v.273 |
+| Kanna | [Kanna tracker](https://ficaroo.github.io/hexa-trackers/kanna/) | Will (Lostara)'s hexacore leveling order (Dec 16, 2026), 161 steps | GMS v.273 |
+
+## How to use a tracker
+
+1. **Set your levels.** It starts fresh, with the Origin skill at Lv 1 (you get that with the 6th job) and every other node at 0. Tap a node in the matrix and use − and + to match your character. HEXA Stat is the bar under the matrix.
+2. **Follow the next step.** The big card shows the next step in the order with its Sol Erda and fragment cost. Mark it done, level it one at a time, or skip it. A step counts as done as soon as that node reaches its level, so anything you level ahead of the order counts too.
+3. **Check off the order.** Tap any step in the grid to mark it done, skip it or set it back. Steps you passed by are marked "Missed earlier".
+4. **See what you've spent.** "Fragments spent" adds up fragments and Sol Erda from your node levels, with and without Sol Janus.
+
+There's an Undo button at the top. "Reset to starting levels" at the bottom (click it twice) puts everything back to a fresh start.
+
+## Saving
+
+Progress is saved in your browser on this device, separately for each class. It doesn't sync between devices or browsers, and it's lost if you clear this site's data or use a private window.
+
+## What's in here
+
+| File or folder | What it is |
+|---|---|
+| `index.html` | The front page with a card per class |
+| `hayato/`, `kanna/` | One folder per class |
+| `<class>/index.html` | The whole tracker in one file, icons included |
+| `<class>/README.md` | Whose order it follows, and where its names, icons and costs come from |
+| `<class>/matrix.png` | The picture on the front page and in link previews |
+
+## Adding a class
+
+1. Make a folder named after the class in lowercase, such as `adele`, with its `index.html`, `README.md` and `matrix.png`.
+2. In the top `index.html`, copy a card and change the folder name, title, order and patch. Cards go A to Z.
+3. Add a row to the table at the top of this page.
+
+Its address will be `https://ficaroo.github.io/hexa-trackers/<class>/`. Keep folder names as they are once a link is shared, because renaming a folder breaks its link.
+
+## Credits
+
+The orders belong to the players named above. Fan-made and not affiliated with Nexon. MapleStory and its skill icons belong to Nexon.

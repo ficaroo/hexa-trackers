@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEXA Trackers</title>
+<meta name="description" content="MapleStory (GMS) HEXA Matrix trackers, one per class. See your next step with its Sol Erda and fragment cost, and what you’ve spent so far.">
+<meta property="og:title" content="MapleStory HEXA Trackers">
+<meta property="og:description" content="HEXA Matrix trackers, one per class. See your next step with its Sol Erda and fragment cost, and what you’ve spent so far.">
+<meta property="og:image" content="https://ficaroo.github.io/hexa-trackers/kanna/matrix.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#13112b;--panel:#1c1a3c;--line:#3a3672;--ink:#f4f1ff;--mut:#bdb7e4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;margin:0}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:30px;line-height:1.1}
+p{margin:0}
+a{color:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:clamp(24px,4vw,44px) 0 24px}
+header p{color:var(--mut);font-size:17px;max-width:62ch;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;text-decoration:none}
+.card:hover{border-color:#8f86dc}
+.card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.card img{display:block;width:100%;height:auto;max-width:400px;margin:0 auto 14px}
+.card p{color:var(--mut);margin-top:6px}
+.card .v{color:var(--ink);font-weight:700;margin-top:12px}
+footer{color:var(--mut);font-size:14px;padding:28px 0 40px}
+footer p{max-width:80ch}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>HEXA trackers</h1>
+  <p>For MapleStory (GMS). Pick your class and set your levels, and it shows your next step, what it costs and what you’ve spent so far.</p>
+</div></header>
+<main><div class="wrap grid">
+
+  <!-- One card per class, A to Z. To add a class, copy a card and change the folder name, title, order and patch. -->
+  <a class="card" href="hayato/">
+    <img src="hayato/matrix.png" width="1040" height="1047" alt="">
+    <h2>Hayato</h2>
+    <p>164 steps. Luminescence’s fragment-limited order for Level 4 Ring of Restraint, from Aug 29, 2026.</p>
+    <p class="v">Updated for GMS v.273</p>
+  </a>
+
+  <a class="card" href="kanna/">
+    <img src="kanna/matrix.png" width="1040" height="1047" alt="">
+    <h2>Kanna</h2>
+    <p>161 steps. Will (Lostara)’s hexacore leveling order, from Dec 16, 2026.</p>
+    <p class="v">Updated for GMS v.273</p>
+  </a>
+
+</div></main>
+<footer><div class="wrap">
+  <p>Your progress is saved in your browser, on this device only. Fan-made and not affiliated with Nexon; MapleStory and its skill icons belong to Nexon. <a href="https://github.com/ficaroo/hexa-trackers">See it on GitHub</a></p>
+</div></footer>
+</body>
+</html>
