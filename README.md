@@ -11,7 +11,7 @@ Trackers for the MapleStory (GMS) HEXA Matrix, one per class. Each one follows a
 
 ## How to use a tracker
 
-1. **Set your levels.** It starts fresh, with the Origin skill at Lv 1 (you get that with the 6th job) and every other node at 0. Tap a node in the matrix and use − and + to match your character. HEXA Stat is the bar under the matrix.
+1. **Set your levels.** It starts fresh, with the Origin skill at Lv 1 (you get that with the 6th job) and every other node at 0. Tap a node in the matrix and type its level, then tap the next one. On a phone, tap the level box under the matrix to bring up the number pad. The − and + buttons still move it one level at a time. HEXA Stat is the bar under the matrix.
 2. **Follow the next step.** The big card shows the next step in the order with its Sol Erda and fragment cost. Mark it done, level it one at a time, or skip it. A step counts as done as soon as that node reaches its level, so anything you level ahead of the order counts too.
 3. **Check off the order.** Tap any step in the grid to mark it done, skip it or set it back. Steps you passed by are marked "Missed earlier".
 4. **See what you've spent.** "Fragments spent" adds up fragments and Sol Erda from your node levels, with and without Sol Janus.
