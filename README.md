@@ -8,7 +8,7 @@ Trackers for the MapleStory (GMS) HEXA Matrix, one per class. Each one follows a
 |---|---|---|---|
 | Hayato | [Hayato tracker](https://ficaroo.github.io/hexa-trackers/hayato/) | Luminescence's fragment-limited order for Level 4 Ring of Restraint (Aug 29, 2026), 164 steps | GMS v.273 |
 | Kanna | [Kanna tracker](https://ficaroo.github.io/hexa-trackers/kanna/) | Will (Lostara)'s hexacore leveling order (Dec 16, 2026), 161 steps | GMS v.273 |
-| Lethe | [Lethe tracker](https://ficaroo.github.io/hexa-trackers/lethe/) | RawrLikeGao and Kai's Erda Energy Limited (Simplified) order from [Lethe's Dominium](https://docs.google.com/document/d/1udvx8ezFEYG5sCjXHGGcoCia6ix19Bf5mA0ICBAgmiI/edit) (as of Dec 17, 2026), 80 steps | GMS v.273 |
+| Lethe | [Lethe tracker](https://ficaroo.github.io/hexa-trackers/lethe/) | RawrLikeGao and Kai's Erda Fragment Limited order from [Lethe's Dominium](https://docs.google.com/document/d/1udvx8ezFEYG5sCjXHGGcoCia6ix19Bf5mA0ICBAgmiI/edit) (as of Dec 17, 2026), 167 steps | GMS v.273 |
 | Night Lord | [Night Lord tracker](https://ficaroo.github.io/hexa-trackers/night-lord/) | Lukishi's Heroic (Frag/Piece Gated) KMS order from the [Night Lord Guide](https://docs.google.com/document/d/16GI6FLwcS3aunYHqXsOEuqQIZ3g5N8V3SHc--RyW8X8/edit) (Jul 24, 2026 data), 187 steps | GMS v.273 |
 
 ## How to use a tracker
