@@ -8,6 +8,8 @@ Trackers for the MapleStory (GMS) HEXA Matrix, one per class. Each one follows a
 |---|---|---|---|
 | Hayato | [Hayato tracker](https://ficaroo.github.io/hexa-trackers/hayato/) | Luminescence's fragment-limited order for Level 4 Ring of Restraint (Aug 29, 2026), 164 steps | GMS v.273 |
 | Kanna | [Kanna tracker](https://ficaroo.github.io/hexa-trackers/kanna/) | Will (Lostara)'s hexacore leveling order (Dec 16, 2026), 161 steps | GMS v.273 |
+| Lethe | [Lethe tracker](https://ficaroo.github.io/hexa-trackers/lethe/) | RawrLikeGao and Kai's Erda Energy Limited (Simplified) order from [Lethe's Dominium](https://docs.google.com/document/d/1udvx8ezFEYG5sCjXHGGcoCia6ix19Bf5mA0ICBAgmiI/edit) (as of Dec 17, 2026), 80 steps | GMS v.273 |
+| Night Lord | [Night Lord tracker](https://ficaroo.github.io/hexa-trackers/night-lord/) | Lukishi's Heroic (Frag/Piece Gated) KMS order from the [Night Lord Guide](https://docs.google.com/document/d/16GI6FLwcS3aunYHqXsOEuqQIZ3g5N8V3SHc--RyW8X8/edit) (Jul 24, 2026 data), 187 steps | GMS v.273 |
 
 ## How to use a tracker
 
@@ -27,14 +29,14 @@ Progress is saved in your browser on this device, separately for each class. It 
 | File or folder | What it is |
 |---|---|
 | `index.html` | The front page with a card per class |
-| `hayato/`, `kanna/` | One folder per class |
+| `hayato/`, `kanna/`, `lethe/`, `night-lord/` | One folder per class |
 | `<class>/index.html` | The whole tracker in one file, icons included |
 | `<class>/README.md` | Whose order it follows, and where its names, icons and costs come from |
 | `<class>/matrix.png` | The picture on the front page and in link previews |
 
 ## Adding a class
 
-1. Make a folder named after the class in lowercase, such as `adele`, with its `index.html`, `README.md` and `matrix.png`.
+1. Make a folder named after the class in lowercase, such as `adele` (two words get a hyphen, like `night-lord`), with its `index.html`, `README.md` and `matrix.png`.
 2. In the top `index.html`, copy a card and change the folder name, title, order and patch. Cards go A to Z.
 3. Add a row to the table at the top of this page.
 
