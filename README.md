@@ -1,24 +1,24 @@
 # HEXA Trackers
 
-Trackers for the MapleStory (GMS) HEXA Matrix, one per class. Each one follows a leveling order from the community, shows your next step with its Sol Erda and fragment cost, and adds up what you've spent.
+Trackers for the MapleStory (GMS) HEXA Matrix, one per class. Each one follows a leveling order from the community, shows what to level next with its Sol Erda and fragment cost, and adds up what you've spent.
 
 **Pick your class here: https://ficaroo.github.io/hexa-trackers/**
 
 | Class | Open it | Order it follows | Updated for |
 |---|---|---|---|
-| Ark | [Ark tracker](https://ficaroo.github.io/hexa-trackers/ark/) | Fragment Efficiency Chart, Sol Hecate edition (author unknown), 214 steps | GMS v.273 |
-| Erel | [Erel tracker](https://ficaroo.github.io/hexa-trackers/erel/) | The [Erel Erda Link Tracker](https://docs.google.com/spreadsheets/d/1N7pKMWa8cscPa_MtbiqRQNycCR8jbemKoyla1Z-mgto/edit) sheet's order (as of Dec 22, 2026), 146 steps | GMS v.273 |
-| Hayato | [Hayato tracker](https://ficaroo.github.io/hexa-trackers/hayato/) | Luminescence's fragment-limited order for Level 4 Ring of Restraint (Aug 29, 2026), 164 steps | GMS v.273 |
-| Kanna | [Kanna tracker](https://ficaroo.github.io/hexa-trackers/kanna/) | Will (Lostara)'s hexacore leveling order (Dec 16, 2026), 161 steps | GMS v.273 |
-| Lethe | [Lethe tracker](https://ficaroo.github.io/hexa-trackers/lethe/) | RawrLikeGao and Kai's Erda Fragment Limited order from [Lethe's Dominium](https://docs.google.com/document/d/1udvx8ezFEYG5sCjXHGGcoCia6ix19Bf5mA0ICBAgmiI/edit) (as of Dec 17, 2026), 167 steps | GMS v.273 |
-| Night Lord | [Night Lord tracker](https://ficaroo.github.io/hexa-trackers/night-lord/) | Lukishi's Heroic (Frag/Piece Gated) KMS order from the [Night Lord Guide](https://docs.google.com/document/d/16GI6FLwcS3aunYHqXsOEuqQIZ3g5N8V3SHc--RyW8X8/edit) (Jul 24, 2026 data), 187 steps | GMS v.273 |
+| Ark | [Ark tracker](https://ficaroo.github.io/hexa-trackers/ark/) | Fragment Efficiency Chart, Sol Hecate edition (author unknown) | GMS v.273 |
+| Erel | [Erel tracker](https://ficaroo.github.io/hexa-trackers/erel/) | The [Erel Erda Link Tracker](https://docs.google.com/spreadsheets/d/1N7pKMWa8cscPa_MtbiqRQNycCR8jbemKoyla1Z-mgto/edit) sheet's order (as of Dec 22, 2026) | GMS v.273 |
+| Hayato | [Hayato tracker](https://ficaroo.github.io/hexa-trackers/hayato/) | Luminescence's fragment-limited order for Level 4 Ring of Restraint (Aug 29, 2026) | GMS v.273 |
+| Kanna | [Kanna tracker](https://ficaroo.github.io/hexa-trackers/kanna/) | Will (Lostara)'s hexacore leveling order (Dec 16, 2026) | GMS v.273 |
+| Lethe | [Lethe tracker](https://ficaroo.github.io/hexa-trackers/lethe/) | RawrLikeGao and Kai's Erda Fragment Limited order from [Lethe's Dominium](https://docs.google.com/document/d/1udvx8ezFEYG5sCjXHGGcoCia6ix19Bf5mA0ICBAgmiI/edit) (as of Dec 17, 2026) | GMS v.273 |
+| Night Lord | [Night Lord tracker](https://ficaroo.github.io/hexa-trackers/night-lord/) | Lukishi's Heroic (Frag/Piece Gated) KMS order from the [Night Lord Guide](https://docs.google.com/document/d/16GI6FLwcS3aunYHqXsOEuqQIZ3g5N8V3SHc--RyW8X8/edit) (Jul 24, 2026 data) | GMS v.273 |
 
 ## How to use a tracker
 
 1. **Set your levels.** It starts fresh, with the Origin skill at Lv 1 (you get that with the 6th job) and every other node at 0. Tap a node in the matrix and type its level, then tap the next one. On a phone, tap the level box under the matrix to bring up the number pad. The − and + buttons still move it one level at a time. HEXA Stat is the bar under the matrix.
-2. **Follow the next step.** The big card shows the next step in the order with its Sol Erda and fragment cost. Mark it done, level it one at a time, or skip it. A step counts as done as soon as that node reaches its level, so anything you level ahead of the order counts too.
-3. **Check off the order.** Tap any step in the grid to mark it done, skip it or set it back. Steps you passed by are marked "Missed earlier".
-4. **See what you've spent.** "Fragments spent" adds up fragments and Sol Erda from your node levels, with and without Sol Janus.
+2. **Follow the order.** The big card shows the next node to level with its Sol Erda and fragment cost. Mark it done, level it one at a time, or skip it. It counts as done as soon as the node reaches that level, so anything you level ahead of the order counts too.
+3. **Check off the order.** Tap any node in the grid to mark it done, skip it or set it back. Nodes you passed by are marked "Missed earlier".
+4. **See what you've spent.** "Fragments spent" adds up fragments and Sol Erda from your node levels, with and without Sol Janus. The total without Sol Janus is also in the middle of the matrix, or above the board for Erel.
 
 There's an Undo button at the top. "Reset to starting levels" at the bottom (click it twice) puts everything back to a fresh start.
 
