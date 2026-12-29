@@ -2,7 +2,7 @@
 
 **Open it here: https://ficaroo.github.io/hexa-trackers/hayato/**
 
-A 164-step HEXA Matrix tracker for Hayato, updated for GMS v.273 (Dec 16, 2026). How to use it is in the [main README](../README.md#how-to-use-a-tracker).
+A HEXA Matrix tracker for Hayato, updated for GMS v.273 (Dec 16, 2026). How to use it is in the [main README](../README.md#how-to-use-a-tracker).
 
 ## Notes and credits
 

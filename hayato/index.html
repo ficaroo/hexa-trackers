@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hayato HEXA Tracker</title>
-<meta name="description" content="Track a MapleStory Hayato’s HEXA Matrix against Luminescence’s fragment-limited 164-step node order: the next step with its Sol Erda and fragment cost, and fragments spent so far.">
+<meta name="description" content="Track a MapleStory Hayato’s HEXA Matrix against Luminescence’s fragment-limited node order: the next node with its Sol Erda and fragment cost, and fragments spent so far.">
 <meta property="og:title" content="Hayato HEXA Tracker">
-<meta property="og:description" content="Track a MapleStory Hayato’s HEXA Matrix against Luminescence’s fragment-limited 164-step node order: the next step with its Sol Erda and fragment cost, and fragments spent so far.">
+<meta property="og:description" content="Track a MapleStory Hayato’s HEXA Matrix against Luminescence’s fragment-limited node order: the next node with its Sol Erda and fragment cost, and fragments spent so far.">
 <meta property="og:image" content="https://ficaroo.github.io/hexa-trackers/hayato/matrix.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,15 +67,14 @@ img{max-width:100%}
 .qlv small{display:block;text-align:right;color:var(--mut);font:600 13px/1.25 Nunito,sans-serif;white-space:nowrap}
 .queue{margin-top:24px}
 .queue ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.queue li{display:grid;grid-template-columns:2.4em 36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 12px 6px 6px;border-radius:12px;background:var(--panel)}
+.queue li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 12px 6px 8px;border-radius:12px;background:var(--panel)}
 .queue li.empty{display:block;color:var(--mut);padding:10px 14px}
-.qi{color:var(--mut);font-size:14px;text-align:right}
 .queue img{width:36px;height:36px;border-radius:5px;box-shadow:0 0 0 2px var(--c)}
 .qn{font-weight:700;line-height:1.2}
 .qn small{display:block;color:var(--mut);font-weight:600;font-size:13px}
 .qlv{white-space:nowrap;font-size:18px}
 .mxhead{margin-bottom:6px}
-.mx{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:616/620}
+.mx{position:relative;container-type:inline-size;width:100%;max-width:520px;margin:0 auto;aspect-ratio:616/620}
 .hx,.ring,.core{position:absolute;width:14.06%;aspect-ratio:.866;transform:translate(-50%,-50%)}
 .hx{padding:0;border:0;background:none;display:block}
 .hxo,.hxi{position:absolute;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
@@ -100,9 +99,8 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){.ring{opacity:.5;transform:translate(-50%,-50%) scale(1.12)}}
 .core{width:18%;--c:#4a4592}
 .core .hxi{gap:2px;text-align:center}
-.core b{font-size:clamp(17px,3vw,30px);line-height:1}
-.core small{font-size:.6em;color:var(--mut)}
-.core span{font-size:13px;color:var(--mut)}
+.core b{font-size:4.4cqw;line-height:1}
+.core span{font-size:13px;line-height:1.1;color:var(--mut)}
 .arm{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:14px;color:color-mix(in srgb,var(--c) 60%,#fff)}
 .hstat{display:flex;align-items:center;gap:12px;margin:8px auto 0;max-width:520px;width:100%;min-height:52px;padding:6px 14px 6px 6px;border-radius:14px;border:1px solid var(--line);background:var(--panel);text-align:left}
 .hstat.sel{border-color:#fff}
@@ -211,7 +209,7 @@ img{max-width:100%}
 </div></section>
 <section class="band order"><div class="wrap">
   <div class="ohead">
-    <div><h2>Guide order, 164 steps</h2><p class="lead">Laid out 24 to a row like the guide, or half a guide row per line on narrower screens. A step counts as done once that node reaches its level, so anything you level ahead of the guide counts too. The order is from v.270, so Misty Echo isn’t in it yet.</p></div>
+    <div><h2>Guide order</h2><p class="lead">Laid out 24 to a row like the guide, or half a guide row per line on narrower screens. A node is ticked off once it reaches the level shown, so anything you level ahead of the guide counts too. The order is from v.270, so Misty Echo isn’t in it yet.</p></div>
     <ul class="legend">
       <li><span class="lg next"></span>Next</li>
       <li><span class="lg done"></span>Done</li>
@@ -296,7 +294,7 @@ const stat=s=>S.off[s.id]?'na':S.lv[s.id]>=s.to?'done':S.skip[s.i]?'skip':'todo'
 function compute(){
   const st=STEPS.map(stat);
   const miss=st.map((x,i)=>{if(x!=='todo')return false;let seen=0,done=0;for(let j=i+1;j<st.length&&seen<8;j++){if(st[j]==='na'||st[j]==='skip')continue;seen++;if(st[j]==='done')done++}return done>=4});
-  return{st,miss,next:st.indexOf('todo'),done:st.filter(x=>x==='done').length,skipped:st.filter(x=>x==='skip').length,total:st.filter(x=>x!=='na').length};
+  return{st,miss,next:st.indexOf('todo'),skipped:st.includes('skip')};
 }
 function plan(c){
   const sim={...S.lv},out=[];
@@ -315,18 +313,18 @@ function renderTop(){
 }
 function renderNext(c,p){
   const el=$('#next');
-  if(c.next<0){el.style.setProperty('--c','#fff');el.innerHTML=`<p class="nhead">All caught up</p><p class="nname" style="margin:12px 0 6px">Every step in this order is done${c.skipped?`, with ${c.skipped} skipped`:''}.</p><p class="ptxt">${S.lv.S3<30?`${esc(name('S3'))} isn’t in the order yet, so level it as you like.`:''}</p>`;return}
+  if(c.next<0){el.style.setProperty('--c','#fff');el.innerHTML=`<p class="nhead">All caught up</p><p class="nname" style="margin:12px 0 6px">Everything in this order is done${c.skipped?', except what you skipped':''}.</p><p class="ptxt">${S.lv.S3<30?`${esc(name('S3'))} isn’t in the order yet, so level it as you like.`:''}</p>`;return}
   const s=STEPS[c.next],n=NODE[s.id],t=T[n.t],lv=S.lv[s.id],left=s.to-lv,part=lv>s.from,miss=c.miss[c.next],st=n.t==='stat';
   el.style.setProperty('--c',t[2]);
-  el.innerHTML=`<p class="nhead"><span>Next up: step ${s.i+1} of ${STEPS.length}, row ${rowOf(s.i)}</span>${miss?'<span class="tag">Missed earlier</span>':''}</p>
+  el.innerHTML=`<p class="nhead"><span>Next up, row ${rowOf(s.i)}</span>${miss?'<span class="tag">Missed earlier</span>':''}</p>
   <div class="nbody" style="margin-bottom:6px"><img class="big" src="${ICON[s.id]}" alt=""><div>
     <p class="nname">${esc(name(s.id))}${st?' '+hxR(lv,s.to):''}</p><p class="ntype">${kind(n)}, ${t[1]}</p>
     ${st?'':`<p class="nlv num">Lv ${short(s.id,lv)}<span class="arr">→</span>${short(s.id,s.to)}</p>`}
     ${part?`<div class="meter"><i style="width:${pct(lv,s)}%"></i></div><p class="ptxt">${st?`${hxR(0,lv)} unlocked, ${hxR(lv,s.to)} to go`:`${lv-s.from} of ${s.to-s.from} levels in, ${left} to go`}</p>`:`<p class="ptxt">${st?hxNote(lv,s.to):left+' level'+(left>1?'s':'')+' to go'}</p>`}
   </div></div>
   ${p[0]?`<p class="cost">Costs <b>${fmt(p[0].e)}</b> Sol Erda and <b>${fmt(p[0].f)}</b> frags.</p>`:''}
-  <div class="actions" style="margin-top:16px"><button class="btn pri" data-act="done" data-i="${s.i}">${hxDone(s.id,lv,s.to)}</button>${left>1?`<button class="btn" data-act="lvl1" data-id="${s.id}">${s.id==='HX'?`Mark ${hxN(lv,lv+1)} unlocked`:'+1 level'}</button>`:''}<button class="btn" data-act="skip" data-i="${s.i}">Skip step</button></div>
-  ${miss?`<p class="hint">Later steps are already done, so this one slipped by. ${st?'Unlock':'Level'} it now, or skip it if you passed on it on purpose.</p>`:''}`;
+  <div class="actions" style="margin-top:16px"><button class="btn pri" data-act="done" data-i="${s.i}">${hxDone(s.id,lv,s.to)}</button>${left>1?`<button class="btn" data-act="lvl1" data-id="${s.id}">${s.id==='HX'?`Mark ${hxN(lv,lv+1)} unlocked`:'+1 level'}</button>`:''}<button class="btn" data-act="skip" data-i="${s.i}">Skip</button></div>
+  ${miss?`<p class="hint">Nodes later in the order are already levelled, so this one slipped by. ${st?'Unlock':'Level'} it now, or skip it if you passed on it on purpose.</p>`:''}`;
 }
 function renderLeft(p){
   const tE=p.reduce((t,x)=>t+x.e,0),tF=p.reduce((t,x)=>t+x.f,0);
@@ -334,29 +332,38 @@ function renderLeft(p){
   const s3=S.lv.S3<30?` ${name('S3')} isn’t in the order yet: ${fmt(e3)} Sol Erda and ${fmt(f3)} frags to max.`:'';
   $('#qleft').textContent=(p.length?`Left in this guide: ${fmt(tE)} Sol Erda and ${fmt(tF)} frags.`:'Nothing left to level in this guide.')+s3;
 }
-function renderSpent(){
-  let fA=0,mA=0,eA=0,fD=0,mD=0,eD=0;
-  const rows=NODES.filter(n=>n.t!=='stat'&&!S.off[n.id]).map(n=>{
-    const lv=S.lv[n.id],[e,f]=cost(n.id,0,lv),[,mx]=cost(n.id,0,30);
-    fA+=f;mA+=mx;eA+=e;if(n.id!=='C1'){fD+=f;mD+=mx;eD+=e}
+// one set of totals for both the matrix center and the "Fragments spent" tiles; fD, mD and eD leave out Sol Janus (C1)
+const spentNodes=()=>NODES.filter(n=>n.t!=='stat'&&!S.off[n.id]);
+function spentTotals(){
+  const sp={fA:0,mA:0,eA:0,fD:0,mD:0,eD:0};
+  for(const n of spentNodes()){
+    const[e,f]=cost(n.id,0,S.lv[n.id]),[,mx]=cost(n.id,0,30);
+    sp.fA+=f;sp.mA+=mx;sp.eA+=e;if(n.id!=='C1'){sp.fD+=f;sp.mD+=mx;sp.eD+=e}
+  }
+  return sp;
+}
+function renderSpent(sp){
+  const rows=spentNodes().map(n=>{
+    const lv=S.lv[n.id],[,f]=cost(n.id,0,lv),[,mx]=cost(n.id,0,30);
     return`<div class="nrow" style="--c:${T[n.t][2]}"><img src="${ICON[n.id]}" alt=""><span><b>${esc(name(n.id))}</b><span class="ntag"><span class="nw">Lv ${lv}</span>${n.id==='C1'?', left out of the damage total':''}</span></span><span class="nv">${fmt(f)}<small> / ${fmt(mx)}</small></span><span class="nbar"><i style="width:${(f/mx*100).toFixed(1)}%"></i></span></div>`;
   }).join('');
   const tile=(h,why,f,m,e)=>`<div class="tot"><h3>${h}</h3><p class="why">${why}</p><p class="big2">${fmt(f)}<small>frags</small></p><p class="of">${Math.round(f/m*100)}% of the ${fmt(m)} it takes to max them all, plus ${fmt(e)} Sol Erda spent</p><div class="bar"><i style="width:${(f/m*100).toFixed(1)}%"></i></div></div>`;
-  $('#tots').innerHTML=tile('Without Sol Janus','Damage nodes only, the usual way to count',fD,mD,eD)+tile('With Sol Janus','Every node you’ve levelled',fA,mA,eA);
+  $('#tots').innerHTML=tile('Without Sol Janus','Damage nodes only, the usual way to count',sp.fD,sp.mD,sp.eD)+tile('With Sol Janus','Every node you’ve levelled',sp.fA,sp.mA,sp.eA);
   $('#spentlist').innerHTML=rows;
 }
 function renderQueue(c,p){
   const q=[];if(c.next>=0)for(let j=c.next+1;j<STEPS.length&&q.length<6;j++)if(c.st[j]==='todo')q.push(STEPS[j]);
   const pm=Object.fromEntries(p.map(x=>[x.s.i,x]));
-  $('#queue').innerHTML=q.length?q.map(s=>{const n=NODE[s.id],x=pm[s.i];return`<li style="--c:${T[n.t][2]}"><span class="qi">${s.i+1}</span><img src="${ICON[s.id]}" alt=""><span class="qn">${esc(name(s.id))}<small>${kind(n)}${c.miss[s.i]?', missed earlier':''}</small></span><span class="qlv num">${s.id==='HX'?'Unlock '+hxR(x?x.a:S.lv[s.id],s.to):`${short(s.id,x?x.a:S.lv[s.id])} → ${short(s.id,s.to)}`}${x?`<small>${fmt(x.e)} erda, ${fmt(x.f)} frags</small>`:''}</span></li>`}).join(''):'<li class="empty">Nothing else queued.</li>';
+  $('#queue').innerHTML=q.length?q.map(s=>{const n=NODE[s.id],x=pm[s.i];return`<li style="--c:${T[n.t][2]}"><img src="${ICON[s.id]}" alt=""><span class="qn">${esc(name(s.id))}<small>${kind(n)}${c.miss[s.i]?', missed earlier':''}</small></span><span class="qlv num">${s.id==='HX'?'Unlock '+hxR(x?x.a:S.lv[s.id],s.to):`${short(s.id,x?x.a:S.lv[s.id])} → ${short(s.id,s.to)}`}${x?`<small>${fmt(x.e)} erda, ${fmt(x.f)} frags</small>`:''}</span></li>`}).join(''):'<li class="empty">Nothing else queued.</li>';
 }
-function renderMatrix(c){
+function renderMatrix(c,sp){
+  const say=`${fmt(sp.fD)} fragments spent, not counting Sol Janus`;
   const nn=c.next>=0?NODE[STEPS[c.next].id]:null,on=document.activeElement?.closest('#mx [data-act=node]');
   $('#mx').innerHTML=ARMS.map(([l,x,y,k])=>`<span class="arm" style="${pos(x,y)};--c:${T[k][2]}">${l}</span>`).join('')
   +LOCKED.map(([x,y,k])=>`<span class="hx lock" style="${pos(x,y)};--c:${T[k][2]}"><span class="hxo"></span><span class="hxi">${LOCK}</span></span>`).join('')
   +NODES.filter(n=>n.x).map(n=>{const off=S.off[n.id];return`<button class="hx${nn&&n.id===nn.id?' isnext':''}${n.id===sel?' sel':''}${off?' off':''}" style="${pos(n.x,n.y)};--c:${T[n.t][2]}" data-act="node" data-id="${n.id}" aria-label="${esc(name(n.id))}, ${off?'not out in GMS yet':'level '+S.lv[n.id]}"><span class="hxo"></span><span class="hxi"><span class="pill">${off?'–':String(S.lv[n.id]).padStart(2,'0')}</span><img src="${ICON[n.id]}" alt=""></span></button>`}).join('')
   +(nn&&nn.x?`<span class="ring" style="${pos(nn.x,nn.y)}">${RING}</span>`:'')
-  +`<div class="core" style="${pos(336,345)}"><span class="hxo"></span><span class="hxi"><b class="num">${c.done}<small>/${c.total}</small></b><span>done</span></span></div>`;
+  +`<div class="core" role="img" aria-label="${say}" title="${say}" style="${pos(336,345)}"><span class="hxo"></span><span class="hxi"><b class="num">${fmt(sp.fD)}</b><span>frags</span></span></div>`;
   if(on)$(`#mx [data-id=${on.dataset.id}]`).focus({preventScroll:true});
 }
 function renderStat(c){
@@ -369,25 +376,25 @@ function renderEditor(c,into){
   const n=NODE[sel],t=T[n.t],lv=S.lv[sel],off=S.off[sel],st=n.t==='stat',has=STEPS.some(s=>s.id===sel),nxt=STEPS.find(s=>s.id===sel&&c.st[s.i]==='todo'),el=into||$('#editor');
   el.style.setProperty('--c',t[2]);
   const toMax=lv<maxOf(sel)&&!st?(()=>{const[e,f]=cost(sel,lv,maxOf(sel));return`${sel==='HX'?'To unlock '+hxR(lv,maxOf(sel)):'To '+lvl(sel,maxOf(sel))}: ${fmt(e)} Sol Erda and ${fmt(f)} frags. `})():'';
-  const say=(n.info?n.info+' ':'')+(off?(n.soon?'It isn’t out in GMS yet. When it is, tick Out in GMS to start tracking it.':'Switched off, so its steps are skipped for now.'):st&&lv>=3?'All three stat cores are unlocked.':!has?(n.info?'It isn’t in the order yet, so level it as you like until the new order places it.':'Not part of this guide’s order.'):nxt?`Its next guide step ${sel==='HX'?'unlocks '+hxN(lv,nxt.to):'is '+lvl(sel,nxt.to)}, step ${nxt.i+1} in row ${rowOf(nxt.i)}.`:lv>=maxOf(sel)?'Maxed.':'No guide steps left for this node.');
+  const say=(n.info?n.info+' ':'')+(off?(n.soon?'It isn’t out in GMS yet. When it is, tick Out in GMS to start tracking it.':'Switched off, so the order skips it for now.'):st&&lv>=3?'All three stat cores are unlocked.':!has?(n.info?'It isn’t in the order yet, so level it as you like until the new order places it.':'Not part of this guide’s order.'):nxt?`Next in the guide: ${sel==='HX'?'unlock '+hxN(lv,nxt.to):lvl(sel,nxt.to)}, row ${rowOf(nxt.i)}.`:lv>=maxOf(sel)?'Maxed.':'Nothing left for it in the guide.');
   el.innerHTML=`<img class="mid" src="${ICON[sel]}" alt=""><div><label class="lab" for="ed-name">${kind(n)}, ${t[1]}</label><input id="ed-name" value="${esc(name(sel))}" maxlength="60" autocomplete="off" spellcheck="false"></div>
   <div class="stepper" role="group" aria-label="${st?'HEXA Stats unlocked':'Node level'}"><button class="btn sq" data-act="down" data-id="${sel}" aria-label="${st?'Lock the last one':'Level down'}"${lv<=0?' disabled':''}>−</button>${st?`<span class="num lvv">${lv?hxR(0,lv):'None'}</span>`:`<input class="lvin" id="lvin" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="3" value="${lv}" aria-label="Level, ${minOf(sel)} to ${maxOf(sel)}">`}<button class="btn sq" data-act="up" data-id="${sel}" aria-label="${st?'Unlock the next one':'Level up'}"${lv>=maxOf(sel)?' disabled':''}>+</button></div>
   ${n.soon?`<label class="sw"><input type="checkbox" id="ed-on"${off?'':' checked'}>Out in GMS</label>`:''}<p class="edn">${toMax}${say}</p>`;
 }
 function renderDetail(c,p){
   const el=$('#detail');
-  if(selStep==null){el.className='detail';el.removeAttribute('style');el.innerHTML='<p>Tap any step to mark it done, skip it, or set it back.</p>';return}
+  if(selStep==null){el.className='detail';el.removeAttribute('style');el.innerHTML='<p>Tap any node to mark it done, skip it, or set it back.</p>';return}
   const i=selStep,s=STEPS[i],n=NODE[s.id],st=c.st[i],lv=S.lv[s.id];let txt,btn='';
   if(st==='done'){txt=`${s.id==='HX'?`Done, ${hxN(s.from,s.to)} ${s.to-s.from>1?'are':'is'} unlocked.`:`Done, ${esc(name(s.id))} is at ${lvl(s.id,lv)}.`}`;if(lv>s.from)btn=`<button class="btn" data-act="back" data-i="${i}">${s.id==='HX'?`Mark ${hxN(s.from,lv)} as locked`:`Set back to ${lvl(s.id,s.from)}`}</button>`}
-  else if(st==='na'){txt='Not out in GMS yet, so this step is skipped.';btn=`<button class="btn" data-act="on" data-id="${s.id}">It's out now</button>`}
-  else if(st==='skip'){txt='You skipped this step.';btn=`<button class="btn" data-act="unskip" data-i="${i}">Unskip</button>`}
-  else{const x=p.find(y=>y.s.i===i);txt=`${s.id==='HX'?(lv?`${hxN(0,lv)} ${lv>1?'are':'is'} unlocked so far`:`No ${esc(name('HX'))} unlocked yet`):`${lvl(s.id,lv)} now`}${c.miss[i]?', and you’re past this in the guide':''}.${x?` Costs ${fmt(x.e)} Sol Erda and ${fmt(x.f)} frags${x.a>lv?' once the earlier steps are done':''}.`:''}`;btn=`<button class="btn pri" data-act="done" data-i="${i}">${hxDone(s.id,lv,s.to)}</button><button class="btn" data-act="skip" data-i="${i}">Skip</button>`}
+  else if(st==='na'){txt='Not out in GMS yet, so it’s skipped for now.';btn=`<button class="btn" data-act="on" data-id="${s.id}">It's out now</button>`}
+  else if(st==='skip'){txt='You skipped this one.';btn=`<button class="btn" data-act="unskip" data-i="${i}">Unskip</button>`}
+  else{const x=p.find(y=>y.s.i===i);txt=`${s.id==='HX'?(lv?`${hxN(0,lv)} ${lv>1?'are':'is'} unlocked so far`:`No ${esc(name('HX'))} unlocked yet`):`${lvl(s.id,lv)} now`}${c.miss[i]?', and you’re past this in the guide':''}.${x?` Costs ${fmt(x.e)} Sol Erda and ${fmt(x.f)} frags${x.a>lv?' once the earlier ones are done':''}.`:''}`;btn=`<button class="btn pri" data-act="done" data-i="${i}">${hxDone(s.id,lv,s.to)}</button><button class="btn" data-act="skip" data-i="${i}">Skip</button>`}
   el.className='card detail';el.style.setProperty('--c',T[n.t][2]);
-  el.innerHTML=`<img src="${ICON[s.id]}" alt=""><div class="dt"><b>Step ${i+1}, row ${rowOf(i)}: ${hxStep(s)}</b><span>${kind(n)}. ${txt}</span></div><div class="actions">${btn}</div>`;
+  el.innerHTML=`<img src="${ICON[s.id]}" alt=""><div class="dt"><b>${hxStep(s)}, row ${rowOf(i)}</b><span>${kind(n)}. ${txt}</span></div><div class="actions">${btn}</div>`;
 }
 function renderGrid(c){
   $('#grid').innerHTML=STEPS.map((s,i)=>{const st=c.st[i],lv=S.lv[s.id],part=st==='todo'&&lv>s.from&&lv<s.to;
-    return`<button class="tile ${st}${i===c.next?' next':''}${c.miss[i]?' miss':''}${i===selStep?' sel':''}" style="--c:${T[NODE[s.id].t][2]}" data-act="step" data-i="${i}" aria-label="Step ${i+1}, row ${rowOf(i)}: ${hxStep(s)}, ${i===c.next?'next':SAY[st]}"><img src="${ICON[s.id]}" alt="">${part?`<span class="pb"><i style="width:${pct(lv,s)}%"></i></span>`:''}<span class="lv${s.to===maxOf(s.id)&&s.id!=='HX'?' max':''}">${short(s.id,s.to)}</span></button>`}).join('');
+    return`<button class="tile ${st}${i===c.next?' next':''}${c.miss[i]?' miss':''}${i===selStep?' sel':''}" style="--c:${T[NODE[s.id].t][2]}" data-act="step" data-i="${i}" aria-label="${hxStep(s)}, row ${rowOf(i)}, ${i===c.next?'next':SAY[st]}"><img src="${ICON[s.id]}" alt="">${part?`<span class="pb"><i style="width:${pct(lv,s)}%"></i></span>`:''}<span class="lv${s.to===maxOf(s.id)&&s.id!=='HX'?' max':''}">${short(s.id,s.to)}</span></button>`}).join('');
 }
 function syncEditor(c){
   const el=$('#editor'),t=document.createElement('div');renderEditor(c,t);
@@ -398,8 +405,8 @@ function syncEditor(c){
 function render(keepEditor){
   const c=compute();
   if(!pin||sel==null)sel=c.next>=0?STEPS[c.next].id:(sel||'S2');
-  const p=plan(c);
-  renderTop();renderNext(c,p);renderLeft(p);renderQueue(c,p);renderMatrix(c);renderStat(c);if(keepEditor)syncEditor(c);else renderEditor(c);renderDetail(c,p);renderGrid(c);renderSpent();
+  const p=plan(c),sp=spentTotals();
+  renderTop();renderNext(c,p);renderLeft(p);renderQueue(c,p);renderMatrix(c,sp);renderStat(c);if(keepEditor)syncEditor(c);else renderEditor(c);renderDetail(c,p);renderGrid(c);renderSpent(sp);
 }
 function remember(){hist.push(JSON.stringify(S));if(hist.length>80)hist.shift()}
 function act(fn,follow){typing=false;dig='';remember();fn();if(follow){selStep=null;pin=false}save();render()}

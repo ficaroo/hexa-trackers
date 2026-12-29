@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Erel HEXA Tracker</title>
-<meta name="description" content="Track a MapleStory Erel Light’s Erda Link against the 146-step order from the Erel Erda Link Tracker sheet: the next stone with its Sol Erda and fragment cost, and fragments spent so far.">
+<meta name="description" content="Track a MapleStory Erel Light’s Erda Link against the order from the Erel Erda Link Tracker sheet: the next stone with its Sol Erda and fragment cost, and fragments spent so far.">
 <meta property="og:title" content="Erel HEXA Tracker">
-<meta property="og:description" content="Track a MapleStory Erel Light’s Erda Link against the 146-step order from the Erel Erda Link Tracker sheet: the next stone with its Sol Erda and fragment cost, and fragments spent so far.">
+<meta property="og:description" content="Track a MapleStory Erel Light’s Erda Link against the order from the Erel Erda Link Tracker sheet: the next stone with its Sol Erda and fragment cost, and fragments spent so far.">
 <meta property="og:image" content="https://ficaroo.github.io/hexa-trackers/erel/matrix.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,9 +96,8 @@ svg.big{border-radius:0;box-shadow:none;filter:drop-shadow(0 0 10px color-mix(in
 .queue h2{margin-top:2px}
 .qleft{color:var(--mut);font-size:14px;margin-top:4px}
 .queue ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.queue li{display:grid;grid-template-columns:2.4em 36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 12px 6px 6px;border-radius:12px;background:var(--panel)}
+.queue li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 12px 6px 8px;border-radius:12px;background:var(--panel)}
 .queue li.empty{display:block;color:var(--mut);padding:10px 14px}
-.qi{color:var(--mut);font-size:14px;text-align:right}
 .queue img,.queue svg{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 2px var(--c)}
 .queue svg{box-shadow:none}
 .qn{font-weight:700;line-height:1.2}
@@ -174,7 +173,7 @@ svg.mid{border-radius:0;box-shadow:none}
 .dot.dim{box-shadow:none;border-color:#4a4688;background:#0f0d26}
 </style>
 <section class="band boardsec"><div class="wrap">
-  <div class="bhead"><div><h2>Your Erda Link</h2><p class="lead">Redrawn from the game’s board. The next stone in the order is ringed in white. Tap any stone to unlock it or type its level.</p></div><p class="prog" id="prog"></p></div>
+  <div class="bhead"><div><h2>Your Erda Link</h2><p class="lead">Redrawn from the game’s board. The next stone in the order is ringed in white. Tap any stone to unlock it or type its level.</p></div><p class="prog" id="prog" role="img"></p></div>
   <div class="bgrid">
     <div>
       <div class="bwrap"><div class="board" id="board">
@@ -258,8 +257,6 @@ svg.mid{border-radius:0;box-shadow:none}
 .goals{display:flex;flex-wrap:wrap;gap:8px}
 .goal{display:flex;align-items:center;gap:5px;padding:5px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
 .goal.gcur{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.18)}
-.gno{min-width:26px;text-align:center;color:var(--mut);font-size:15px}
-.goal.gdone .gno{color:#7f79b8}
 .tile{position:relative;width:46px;height:46px;flex:none;border-radius:11px;border:3px solid var(--c);background:#0c0a20;padding:5px;display:block}
 .tile img,.tile svg{width:100%;height:100%;border-radius:50%;display:block}
 .tile .lv{position:absolute;right:-3px;bottom:-3px;font:600 13px/1 Fredoka,Nunito,sans-serif;background:#1a1736;padding:3px 4px;border-radius:6px}
@@ -278,7 +275,7 @@ svg.mid{border-radius:0;box-shadow:none}
 </style>
 <section class="band order"><div class="wrap">
   <div class="ohead">
-    <div><h2>The order, 146 steps</h2><p class="lead">Each box is one stop in the sheet’s order, and the number on the icon is the level to reach. A step counts as done once its stone is at that level, so anything you levelled early already counts.</p></div>
+    <div><h2>The order</h2><p class="lead">Each box is one stop in the sheet’s order, and the number on the icon is the level to reach. A stone is ticked off once it’s at that level, so anything you levelled early already counts.</p></div>
     <ul class="legend">
       <li><span class="lg next"></span>Next</li>
       <li><span class="lg done"></span>Done</li>
@@ -298,7 +295,7 @@ svg.mid{border-radius:0;box-shadow:none}
 .foot a{color:var(--ink)}
 </style>
 <footer class="band foot"><div class="wrap">
-  <p>Starts fresh, with the Origin skill at Lv 1 and every other stone at 0: tap a stone and type its level. Progress is saved in this browser only, so it won’t follow you to another device or browser. The order comes from the <a href="https://docs.google.com/spreadsheets/d/1N7pKMWa8cscPa_MtbiqRQNycCR8jbemKoyla1Z-mgto/edit">Erel Erda Link Tracker</a> sheet (feedback contact RagingHomoBear), as it stood on Dec 22, 2026. Its author says more changes are coming after a bug fix, so the order may still move. Levels in a row on the same stone are joined into one step. The board layout, stone names, icons, per-level costs and SHINE odds come from <a href="https://masonym.dev/hexa">mason’s maple matrix</a>. Every step’s Sol Erda and fragment cost matches the sheet, except that the 100 frags to activate each SHINE stone are counted here and not in the sheet. SHINE costs are averages: from Lv 11 an upgrade can also drop a level. Geis of Lugh is Erel’s 3rd skill, new in GMS v.273 (Dec 16, 2026). Its name comes from Nexon’s patch notes, and its stone, icon and costs from mason’s updated board. Fan-made and not affiliated with Nexon. MapleStory and its skill icons belong to Nexon.</p>
+  <p>Starts fresh, with the Origin skill at Lv 1 and every other stone at 0: tap a stone and type its level. Progress is saved in this browser only, so it won’t follow you to another device or browser. The order comes from the <a href="https://docs.google.com/spreadsheets/d/1N7pKMWa8cscPa_MtbiqRQNycCR8jbemKoyla1Z-mgto/edit">Erel Erda Link Tracker</a> sheet (feedback contact RagingHomoBear), as it stood on Dec 22, 2026. Its author says more changes are coming after a bug fix, so the order may still move. Levels in a row on the same stone are joined into one box. The board layout, stone names, icons, per-level costs and SHINE odds come from <a href="https://masonym.dev/hexa">mason’s maple matrix</a>. Every Sol Erda and fragment cost matches the sheet, except that the 100 frags to activate each SHINE stone are counted here and not in the sheet. SHINE costs are averages: from Lv 11 an upgrade can also drop a level. Geis of Lugh is Erel’s 3rd skill, new in GMS v.273 (Dec 16, 2026). Its name comes from Nexon’s patch notes, and its stone, icon and costs from mason’s updated board. Fan-made and not affiliated with Nexon. MapleStory and its skill icons belong to Nexon.</p>
   <button class="btn" data-act="reset">Reset to a fresh start</button>
 </div></footer>
 
@@ -374,7 +371,7 @@ const stat=s=>s.req.every(r=>met(r,S.lv))?'done':S.skip[s.i]?'skip':'todo';
 function compute(){
   const st=STEPS.map(stat);
   const miss=st.map((x,i)=>{if(x!=='todo')return false;let seen=0,done=0;for(let j=i+1;j<st.length&&seen<8;j++){if(st[j]==='skip')continue;seen++;if(st[j]==='done')done++}return done>=4});
-  return{st,miss,next:st.indexOf('todo'),done:st.filter(x=>x==='done').length,skipped:st.filter(x=>x==='skip').length,total:STEPS.length};
+  return{st,miss,next:st.indexOf('todo'),skipped:st.includes('skip')};
 }
 function plan(c){
   const sim={...S.lv},out=[];
@@ -403,7 +400,7 @@ function parts(s){
 }
 function renderNext(c,p){
   const el=$('#next');
-  if(c.next<0){el.style.setProperty('--c','#fff');el.innerHTML=`<p class="nhead">All caught up</p><p class="nname" style="margin:12px 0 6px">Every step in this order is done${c.skipped?`, with ${c.skipped} skipped`:''}.</p><p class="ptxt">That’s everything the sheet orders. SHINE stones can still go past Lv 16 if you want to gamble.</p>`;return}
+  if(c.next<0){el.style.setProperty('--c','#fff');el.innerHTML=`<p class="nhead">All caught up</p><p class="nname" style="margin:12px 0 6px">Everything in this order is done${c.skipped?', except what you skipped':''}.</p><p class="ptxt">That’s everything the sheet orders. SHINE stones can still go past Lv 16 if you want to gamble.</p>`;return}
   const s=STEPS[c.next],g=GOALS[s.g],x=p[0],miss=c.miss[c.next],about=isSh(s);
   el.style.setProperty('--c',col(s.ic));
   let body;
@@ -413,15 +410,15 @@ function renderNext(c,p){
     body=`<div class="nbody">${ico(s.ic,'big')}<div><p class="nname">${esc(slab(s))}</p><p class="ntype">${s.pick?'Pick one to unlock.':`${k} stone${k>1?'s':''} to unlock.`} Tap it below once you have it.</p></div></div><ul class="parts">${parts(s)}</ul>`;
   }
   const notes=[s.note,about?'SHINE upgrades can fail, and from Lv 11 they can drop a level, so the fragment cost is an average.':'',g.note].filter(Boolean);
-  el.innerHTML=`<p class="nhead"><span>Next up: step ${s.i+1} of ${STEPS.length}</span>${miss?'<span class="tag">Missed earlier</span>':''}</p>${body}
+  el.innerHTML=`<p class="nhead"><span>Next up</span>${miss?'<span class="tag">Missed earlier</span>':''}</p>${body}
   ${x?`<p class="cost">Costs <b>${fmt(x.e)}</b> Sol Erda and <b>${fr(x.f,about)}</b> frags${x.m?`, plus about ${meso(x.m)} mesos`:''}.</p>`:''}
-  <div class="actions" style="margin-top:16px"><button class="btn pri" data-act="done" data-i="${s.i}">${doneLabel(s)}</button>${s.one&&s.to-S.lv[s.one]>1?`<button class="btn" data-act="lvl1" data-id="${s.one}">+1 level</button>`:''}<button class="btn" data-act="skip" data-i="${s.i}">Skip step</button></div>
-  ${miss?'<p class="hint">Later steps are already done, so this one slipped by. Level it now, or skip it if you passed on it on purpose.</p>':''}${notes.map(t=>`<p class="hint">${esc(t)}</p>`).join('')}`;
+  <div class="actions" style="margin-top:16px"><button class="btn pri" data-act="done" data-i="${s.i}">${doneLabel(s)}</button>${s.one&&s.to-S.lv[s.one]>1?`<button class="btn" data-act="lvl1" data-id="${s.one}">+1 level</button>`:''}<button class="btn" data-act="skip" data-i="${s.i}">Skip</button></div>
+  ${miss?'<p class="hint">Stones later in the order are already done, so this one slipped by. Level it now, or skip it if you passed on it on purpose.</p>':''}${notes.map(t=>`<p class="hint">${esc(t)}</p>`).join('')}`;
 }
 function renderQueue(c,p){
   const q=[];if(c.next>=0)for(let j=c.next+1;j<STEPS.length&&q.length<6;j++)if(c.st[j]==='todo')q.push(STEPS[j]);
   const pm=Object.fromEntries(p.map(x=>[x.s.i,x]));
-  $('#queue').innerHTML=q.length?q.map(s=>{const x=pm[s.i];return`<li style="--c:${col(s.ic)}"><span class="qi">${s.i+1}</span>${ico(s.ic)}<span class="qn">${esc(slab(s))}${c.miss[s.i]?'<small>Missed earlier</small>':''}</span><span class="qlv num">${s.one?`${x?x.a:S.lv[s.one]} → ${s.to}`:'Unlock'}${x?`<small>${fmt(x.e)} erda, ${fr(x.f,isSh(s))} frags</small>`:''}</span></li>`}).join(''):'<li class="empty">Nothing else queued.</li>';
+  $('#queue').innerHTML=q.length?q.map(s=>{const x=pm[s.i];return`<li style="--c:${col(s.ic)}">${ico(s.ic)}<span class="qn">${esc(slab(s))}${c.miss[s.i]?'<small>Missed earlier</small>':''}</span><span class="qlv num">${s.one?`${x?x.a:S.lv[s.one]} → ${s.to}`:'Unlock'}${x?`<small>${fmt(x.e)} erda, ${fr(x.f,isSh(s))} frags</small>`:''}</span></li>`}).join(''):'<li class="empty">Nothing else queued.</li>';
   const tE=p.reduce((t,x)=>t+x.e,0),tF=p.reduce((t,x)=>t+x.f,0),sh=p.some(x=>isSh(x.s));
   $('#qleft').textContent=p.length?`Left in this order: ${fmt(tE)} Sol Erda and ${sh?'about ':''}${fmt(tF)} frags${sh?', with SHINE stones at their average cost':''}.`:'Nothing left to level in this order.';
 }
@@ -435,7 +432,7 @@ function renderArt(){
   $('#art').innerHTML=`<g>${stars}</g><g fill="none" stroke="rgba(196,196,255,.42)" stroke-width="3" stroke-linecap="round">${lines}</g><g stroke="rgba(196,196,255,.3)" stroke-width="2.5" fill="rgba(140,140,240,.09)"><polygon points="${tri(-90)}"/><polygon points="${tri(90)}"/></g><circle cx="900" cy="720" r="100" fill="rgba(20,18,52,.75)" stroke="rgba(196,196,255,.5)" stroke-width="3"/><circle cx="900" cy="720" r="86" fill="none" stroke="rgba(196,196,255,.28)" stroke-width="2"/>`;
 }
 const P=(v,o,w)=>((v-o)/w*100).toFixed(3)+'%';
-function renderBoard(c){
+function renderBoard(c,T){
   const nx=nextIds(c),on=document.activeElement?.closest('[data-act=node]');
   $('#stones').innerHTML=BOARD.map(n=>{
     const pos=`left:${P(n.x,110,1580)};top:${P(n.y,110,1230)}`;
@@ -443,7 +440,8 @@ function renderBoard(c){
     const lv=S.lv[n.id],on=lv>=1,isn=nx.has(n.id);
     return`<button class="st${on?' on':''}${isn?' isnext':''}${n.id===sel?' sel':''}${n.arm==='C'?' cen':''}" style="${pos};--c:${col(n.id)}" data-act="node" data-id="${n.id}" title="${esc(n.n)}${n.max>1?`, Lv ${lv}`:on?', unlocked':''}" aria-label="${esc(n.n)}, ${n.max>1?'level '+lv:on?'unlocked':'not unlocked'}"><span class="o"><img src="${ICON[n.ic]}" alt=""></span>${n.max>1&&on?`<span class="pill${lv>=n.max?' max':''}">${lv}</span>`:''}${isn?'<span class="pulse"></span>':''}</button>`;
   }).join('');
-  $('#prog').innerHTML=`${c.done}<small> of ${c.total} steps done</small>`;
+  const pr=$('#prog');pr.innerHTML=`${fmt(T.fD)}<small> frags</small>`;
+  pr.title=`${fmt(T.fD)} fragments spent, not counting Sol Janus or the EXP, drop, meso and SHINE stones`;pr.setAttribute('aria-label',pr.title);
   $('#shines').innerHTML=SHD.stones.map(g=>{
     if(g.lock)return`<div class="gem lock">${gem(g.id)}<span><b>SHINE ${g.id.slice(2)}</b><small>Not out yet</small></span></div>`;
     const lv=S.lv[g.id];
@@ -456,7 +454,7 @@ function renderEditor(c,into){
   const el=into||$('#editor'),n=NODE[sel],lv=S.lv[sel];
   el.style.setProperty('--c',col(sel));
   const nxt=STEPS.find(s=>c.st[s.i]==='todo'&&uses(s,sel));
-  const where=nxt?`Next in the order: <b>step ${nxt.i+1}</b>${nxt.one===sel?`, to Lv ${nxt.to}`:''}.`:STEPS.some(s=>uses(s,sel))?'Nothing left for it in the order.':n.info?'It isn’t in the sheet’s order yet, so level it as you like until the new order places it.':'The order doesn’t use this stone.';
+  const where=nxt?`${nxt.one===sel?`Next in the order: <b>Lv ${nxt.to}</b>`:'It’s still to come in the order'}.`:STEPS.some(s=>uses(s,sel))?'Nothing left for it in the order.':n.info?'It isn’t in the sheet’s order yet, so level it as you like until the new order places it.':'The order doesn’t use this stone.';
   let ctl,info;
   if(n.max===1){
     const[e,f]=ncost(sel,0,1);
@@ -478,9 +476,13 @@ function renderEditor(c,into){
 }
 const GROUPS=[['ORI'],['ASC'],['GEI'],['M1'],['M2'],['HEC'],['JAN'],['TOS'],['EL'],['SR1','SR2'],['EG1','EG2'],['DR1','DR2'],'rush','boost',['SH1'],['SH2'],['SH3'],['SH4']];
 function spentOf(id){const n=NODE[id],a=START(id),top=n.shine?SHMAX:n.max;return{e:ncost(id,a,Math.max(a,S.lv[id]))[0],f:ncost(id,a,Math.max(a,S.lv[id]))[1],mf:ncost(id,a,top)[1]}}
-function renderSpent(){
+// one set of totals for both the number above the board and the "Fragments spent" tiles; fD, mD and eD leave out Sol Janus
+function spentTotals(){
   const T={fA:0,mA:0,eA:0,fD:0,mD:0,eD:0};
   for(const id of IDS){const n=NODE[id];if(n.shine)continue;const x=spentOf(id);T.fA+=x.f;T.mA+=x.mf;T.eA+=x.e;if(id!=='JAN'&&!n.util){T.fD+=x.f;T.mD+=x.mf;T.eD+=x.e}}
+  return T;
+}
+function renderSpent(T){
   const rows=GROUPS.map(gp=>{
     let ids,name,tag,icon,c;
     if(gp==='rush'||gp==='boost'){ids=IDS.filter(id=>NODE[id].cat===gp);const k=ids.filter(id=>S.lv[id]>=1).length;name=gp==='rush'?'Rush stones':'Boost stones';tag=`${k} of ${ids.length}`;icon=gp==='rush'?'r200':'b15'}
@@ -495,22 +497,22 @@ function renderSpent(){
 }
 function renderDetail(c,p){
   const el=$('#detail');
-  if(selStep==null){el.className='detail';el.removeAttribute('style');el.innerHTML='<p>Tap any step to mark it done, skip it, or mark everything up to it done in one go.</p>';return}
+  if(selStep==null){el.className='detail';el.removeAttribute('style');el.innerHTML='<p>Tap any stone to mark it done, skip it, or mark everything up to it done in one go.</p>';return}
   const i=selStep,s=STEPS[i],g=GOALS[s.g],st=c.st[i];let txt,btn='';
   if(st==='done'){txt=s.one?`Done, ${esc(NODE[s.one].n)} is at Lv ${S.lv[s.one]}.`:'Done, it’s unlocked.';btn=`<button class="btn" data-act="back" data-i="${i}">Set back</button>`}
-  else if(st==='skip'){txt='You skipped this step.';btn=`<button class="btn" data-act="unskip" data-i="${i}">Unskip</button>`}
-  else{const x=p.find(y=>y.s.i===i);txt=`${s.one?`Lv ${S.lv[s.one]} now.`:'Not unlocked yet.'}${c.miss[i]?' You’re past this in the order.':''}${x?` Costs ${fmt(x.e)} Sol Erda and ${fr(x.f,isSh(s))} frags${s.one&&x.a>S.lv[s.one]?' once the earlier steps are done':''}.`:''}`;btn=`<button class="btn pri" data-act="done" data-i="${i}">${doneLabel(s)}</button><button class="btn" data-act="skip" data-i="${i}">Skip</button>`}
+  else if(st==='skip'){txt='You skipped this one.';btn=`<button class="btn" data-act="unskip" data-i="${i}">Unskip</button>`}
+  else{const x=p.find(y=>y.s.i===i);txt=`${s.one?`Lv ${S.lv[s.one]} now.`:'Not unlocked yet.'}${c.miss[i]?' You’re past this in the order.':''}${x?` Costs ${fmt(x.e)} Sol Erda and ${fr(x.f,isSh(s))} frags${s.one&&x.a>S.lv[s.one]?' once the earlier ones are done':''}.`:''}`;btn=`<button class="btn pri" data-act="done" data-i="${i}">${doneLabel(s)}</button><button class="btn" data-act="skip" data-i="${i}">Skip</button>`}
   const upto=STEPS.slice(0,i).some(t=>c.st[t.i]==='todo')?`<button class="btn" data-act="upto" data-i="${i}">Done up to here</button>`:'';
   el.className='card detail';el.style.setProperty('--c',col(s.ic));
-  el.innerHTML=`${ico(s.ic)}<div class="dt"><b>Step ${i+1}: ${esc(stepText(s))}</b><span>${txt}</span><span class="sheet">Sheet row: ${esc(s.sheet)}</span></div><div class="actions">${btn}${upto}</div>`;
+  el.innerHTML=`${ico(s.ic)}<div class="dt"><b>${esc(stepText(s))}</b><span>${txt}</span><span class="sheet">Sheet row: ${esc(s.sheet)}</span></div><div class="actions">${btn}${upto}</div>`;
 }
 function renderGoals(c){
   $('#goals').innerHTML=GOALS.map((g,gi)=>{
     const ss=BYGOAL[gi],gd=ss.every(s=>c.st[s.i]!=='todo'),cur=c.next>=0&&STEPS[c.next].g===gi;
-    return`<div class="goal${gd?' gdone':''}${cur?' gcur':''}" role="group" aria-label="Step ${gi+1}"><span class="gno num">${gi+1}</span>${ss.map(s=>{
+    return`<div class="goal${gd?' gdone':''}${cur?' gcur':''}">${ss.map(s=>{
       const st=c.st[s.i],lv=s.one?S.lv[s.one]:0,part=st==='todo'&&s.one&&lv>s.from&&lv<s.to;
       const badge=s.one?`<span class="lv${s.to===NODE[s.one].max?' max':''}">${s.to}</span>`:s.cnt>1?`<span class="lv">×${s.cnt}</span>`:'';
-      return`<button class="tile ${st}${s.i===c.next?' next':''}${c.miss[s.i]?' miss':''}${s.i===selStep?' sel':''}" style="--c:${col(s.ic)}" data-act="step" data-i="${s.i}" aria-label="Step ${s.i+1}: ${esc(stepText(s))}, ${s.i===c.next?'next':SAY[st]}" title="Step ${s.i+1}: ${esc(stepText(s))}">${ico(s.ic)}${part?`<span class="pb"><i style="width:${pct(lv,s)}%"></i></span>`:''}${badge}</button>`}).join('')}</div>`;
+      return`<button class="tile ${st}${s.i===c.next?' next':''}${c.miss[s.i]?' miss':''}${s.i===selStep?' sel':''}" style="--c:${col(s.ic)}" data-act="step" data-i="${s.i}" aria-label="${esc(stepText(s))}, ${s.i===c.next?'next':SAY[st]}" title="${esc(stepText(s))}">${ico(s.ic)}${part?`<span class="pb"><i style="width:${pct(lv,s)}%"></i></span>`:''}${badge}</button>`}).join('')}</div>`;
   }).join('');
 }
 function syncEditor(c){
@@ -522,8 +524,8 @@ function syncEditor(c){
 function render(keepEditor){
   const c=compute();
   if(!pin||sel==null){const nx=[...nextIds(c)];sel=nx[0]||(c.next>=0?STEPS[c.next].ic:sel||'M1')}
-  const p=plan(c);
-  renderTop();renderNext(c,p);renderQueue(c,p);renderArt();renderBoard(c);if(keepEditor)syncEditor(c);else renderEditor(c);renderSpent();renderDetail(c,p);renderGoals(c);
+  const p=plan(c),T=spentTotals();
+  renderTop();renderNext(c,p);renderQueue(c,p);renderArt();renderBoard(c,T);if(keepEditor)syncEditor(c);else renderEditor(c);renderSpent(T);renderDetail(c,p);renderGoals(c);
 }
 function remember(){hist.push(JSON.stringify(S));if(hist.length>80)hist.shift()}
 let typing=false,dig='';
