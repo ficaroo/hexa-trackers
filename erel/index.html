@@ -454,7 +454,7 @@ function renderEditor(c,into){
   const el=into||$('#editor'),n=NODE[sel],lv=S.lv[sel];
   el.style.setProperty('--c',col(sel));
   const nxt=STEPS.find(s=>c.st[s.i]==='todo'&&uses(s,sel));
-  const where=nxt?`${nxt.one===sel?`Next in the order: <b>Lv ${nxt.to}</b>`:'It’s still to come in the order'}.`:STEPS.some(s=>uses(s,sel))?'Nothing left for it in the order.':n.info?'It isn’t in the sheet’s order yet, so level it as you like until the new order places it.':'The order doesn’t use this stone.';
+  const where=nxt?`${nxt.one===sel?`Next in the order: <b>Lv ${nxt.to}</b>`:nextIds(c).has(sel)?'It’s next in the order':'It’s still to come in the order'}.`:STEPS.some(s=>uses(s,sel))?'Nothing left for it in the order.':n.info?'It isn’t in the sheet’s order yet, so level it as you like until the new order places it.':'The order doesn’t use this stone.';
   let ctl,info;
   if(n.max===1){
     const[e,f]=ncost(sel,0,1);
